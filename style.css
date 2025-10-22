@@ -1,0 +1,213 @@
+/* Import a modern Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* ======================== */
+/* Variables (NEW) */
+/* ======================== */
+:root {
+    --primary-color: #0080ff;    /* A dark, professional blue-charcoal */
+    --secondary-color: #3498db;  /* A bright, modern blue for accents */
+    --bg-color: #000000;         /* A very light grey background */
+    --card-bg: #ffffff;          /* Pure white for cards */
+    --text-color: #34495e;       /* Dark grey for text */
+    --heading-color: #2c3e50;    /* Dark blue for headings */
+    --shadow: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-hover: 0 6px 16px rgba(0,0,0,0.12);
+}
+
+
+/* ======================== */
+/* Basic Setup (UPDATED) */
+/* ======================== */
+body {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.7;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h1, h2, h3 {
+    color: var(--heading-color);
+    font-weight: 600;
+}
+
+h2 {
+    font-size: 2rem;
+    border-bottom: 3px solid var(--secondary-color);
+    display: inline-block;
+    padding-bottom: 8px;
+    margin-bottom: 25px;
+}
+
+/* This is your main content box style */
+section {
+    background-color: var(--card-bg);
+    margin-bottom: 25px;
+    padding: 30px;
+    border-radius: 12px; /* Softer, more modern corners */
+    box-shadow: var(--shadow);
+}
+
+
+/* ======================== */
+/* Header (UPDATED) */
+/* ======================== */
+header {
+    background-color: var(--primary-color);
+    /* NEW: A subtle gradient for depth */
+    background-image: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+    color: #fff;
+    text-align: center;
+    padding: 4rem 1rem; /* More padding makes it a "hero" section */
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    margin-bottom: 30px; /* Space between header and content */
+}
+
+header h1 {
+    margin: 0;
+    font-size: 3.5rem; /* Bigger name */
+    font-weight: 700;
+    color: #fff;
+}
+
+header p {
+    font-size: 1.5rem; /* Bigger title */
+    opacity: 0.9;
+    font-weight: 300; /* Lighter font for the title */
+}
+
+
+/* ======================== */
+/* About Me (UPDATED) */
+/* ======================== */
+#about {
+    /* NEW: Using Flexbox for clean alignment */
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+/* Your new text container */
+#about .bio-content {
+    order: 1; /* Tells it to be on the left */
+    flex-grow: 1;
+}
+
+/* Updated Profile Picture */
+.profile-pic {
+    order: 2; /* Tells the image to be on the right */
+    
+    width: 180px;  /* Slightly larger */
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid var(--secondary-color); /* Use accent color */
+    box-shadow: var(--shadow);
+    flex-shrink: 0; /* Prevents image from shrinking */
+}
+
+/* Remove the old float helper */
+#about::after {
+    display: none;
+}
+
+
+/* ======================== */
+/* Projects (UPDATED) */
+/* ======================== */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.project-card {
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 20px;
+    background-color: #fdfdfd;
+    box-shadow: var(--shadow);
+    /* NEW: Transition for the hover effect */
+    transition: all 0.3s ease-in-out;
+}
+
+/* NEW: This is the hover effect */
+.project-card:hover {
+    transform: translateY(-5px); /* Lifts the card up */
+    box-shadow: var(--shadow-hover); /* Adds a stronger shadow */
+}
+
+.project-card h3 {
+    margin-top: 0;
+    color: var(--secondary-color); /* Use accent color for titles */
+}
+
+
+/* ======================== */
+/* Links & Buttons (UPDATED) */
+/* ======================== */
+a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: var(--primary-color);
+}
+
+/* Style the project link as a button */
+.project-card a {
+    display: inline-block;
+    background-color: var(--secondary-color);
+    color: #fff;
+    padding: 10px 18px; /* More padding */
+    border-radius: 8px;
+    margin-top: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.project-card a:hover {
+    background-color: var(--primary-color);
+    text-decoration: none;
+    transform: translateY(-2px);
+}
+
+
+/* ======================== */
+/* Contact List (UPDATED) */
+/* ======================== */
+#contact ul {
+    list-style: none;
+    padding: 0;
+}
+
+#contact li {
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+}
+
+
+/* ======================== */
+/* Footer (UPDATED) */
+/* ======================== */
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: #777;
+    margin-top: 20px;
+    font-size: 0.9rem;
+}
